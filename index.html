@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>랜덤색상 뽑기</title>
+    <style>
+        /* CSS: 디자인을 담당해요 */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            transition: background-color 0.5s; /* 색이 부드럽게 바뀌게 해줘요 */
+            font-family: 'Arial', sans-serif;
+        }
+        h1 { color: #333; }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            background-color: #333;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        button:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <h1 id="title">그림그릴때 색상 선정이 어렵다면</h1>
+    <button onclick="changeColor()">색상 추첨하기!</button>
+
+    <script>
+        // JavaScript: 동작을 담당해요
+        function changeColor() {
+            // 무작위 색상을 만드는 코드예요
+            const colors = ['#FFADAD', '#FFD6A5', '#FDFFB6', '#CAFFBF', '#9BF6FF', '#A0C4FF', '#BDB2FF', '#FFC6FF'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // 실제로 배경색을 바꾸는 부분입니다
+            document.body.style.backgroundColor = randomColor;
+            
+            // 제목 글자도 바꿔볼까요?
+            document.getElementById('title').innerText = "이 색으로 칠해보세요!";
+        }
+    </script>
+
+</body>
+</html>
